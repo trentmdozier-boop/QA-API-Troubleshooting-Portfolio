@@ -54,6 +54,6 @@ anyway.
 
 ---
 
-**Trent Dozier** · [linkedin.com/in/doziertrent](https://linkedin.com/in/doziertrent) · trentmdozier@gmail.com
+**Trent Dozier** · [linkedin.com/in/trent-dozier](https://linkedin.com/in/trent-dozier) · trentmdozier@gmail.com
 
 *Account identifiers removed from all logs and API responses.*
