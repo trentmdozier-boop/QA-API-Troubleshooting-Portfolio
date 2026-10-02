@@ -1,59 +1,35 @@
 # Support Engineering Work Samples
 
-Write-ups from real support and debugging work at StrategyForge, a broker-integrated
-trading journal. Trades import from brokerage accounts through SnapTrade, an API
-aggregator, and most of the interesting problems live in that pipeline.
+Write-ups from real support and QA work at StrategyForge, a trading journal that imports trades from brokerage accounts through SnapTrade, an API aggregator. Most of the hard problems live in that pipeline, between what the vendor documents and what a broker actually sends.
 
-These are the actual investigations, including the wrong turns. Every log line, API
-response and code snippet is real.
+Each write-up is one case: what was reported, how I reproduced it, what the logs and API responses proved, what went to development, and what I told the customer. Every log line, API response and code snippet is real; account identifiers are removed.
 
 ---
 
-### [Debugging a Silent Data Corruption Bug in a Broker API Integration](fractional-quantities-corrupting-pnl.pdf)
+### [The Account Balance Was Wrong on Every Trade](Debugging%20an%20API%20Integration%20at%20StrategyForge.pdf)
 
-A crypto trade worth $11.37 was reporting a profit of $8,241.71.
+A user's trade history showed the same account balance on all 32 trades, and it was the wrong number. Reproduced with the user watching the logs, traced through two API responses and the vendor's documentation to a bug in our sync, and sent to development with the evidence: the only fix is a running balance computed from the transaction history.
 
-Three separate defects across the database, the profit calculation and five import paths,
-each one hiding the next. Found by reading the raw API payload rather than the vendor's
-documentation, which describes what fields can exist but not what a broker actually sends.
-Fixing it surfaced two more bugs that had been concealing each other.
+### [I Asked for May and Got August](date-range-that-fetched-the-wrong-period.pdf)
 
-### [Finding an API Integration Bug That Reported Success](date-range-that-fetched-the-wrong-period.pdf)
+A sync for May returned trades from August, with no error. SnapTrade's own request log showed we were sending a day count instead of the dates. Two defects on our side, a third caught while testing the fix, and a vendor limit found in their documentation that no fix on our side can get past.
 
-A sync for May returned trades from August.
+### [A Trade Worth $11 That Reported $8,241](fractional-quantities-corrupting-pnl.pdf)
 
-No error, and the imported trades were real, just from a period nobody asked for. Found by
-opening the vendor's own API request log, which showed we were sending a day count instead
-of the dates the user picked. Invisible in our code and invisible in our database. A third
-bug turned up in the fix itself, caught by a test before it shipped.
+Found by reading the raw broker payload instead of the vendor's documentation. Three defects in three layers, sent to development as one bug because fixing any one alone replaces one wrong number with another. Testing the fix found two more problems hiding each other, and the same defect in the CSV upload path.
 
-### [Debugging an API Integration at StrategyForge](debugging-a-silent-api-integration-bug.pdf)
+### [Three Tickets, One Cause](the-function-that-was-never-called.pdf)
 
-Every trade in a user's history showed the same account balance, and it was the wrong
-number.
+Three tickets that looked unrelated. Two were one duplicate check that both missed real duplicates and threw away real trades, while the correct check sat in the code with nothing calling it. Checked against the vendor's field definitions and a competitor's re-sync policy before the recommendation went to development. The third was a raw HTML error page shown to the user.
 
-Every API call returned 200 OK. Nothing failed. A healthy pipeline was confidently
-producing wrong data. The obvious one-line fix would have solved half the complaint and
-sent the user straight back.
+### [The Logs Were Leaving Things Out](logs-that-lied-by-omission.pdf)
 
-### [QA Test Cases for API Feature Testing](QA%20Test%20Cases.jpg)
+A log line that should have been there was not, and the first conclusion was wrong. The hosting platform drops everything past 500 lines a second and says so in the log. Two recommendations: per-item logging behind a switch, and a build stamp on every boot.
 
-Test cases written for broker import features, covering the edge cases that actually break
-integrations: partial fills, fractional quantities, timezone boundaries and repeat syncs.
+### [Test Cases: Broker Import and Sync](qa-test-cases-broker-import.pdf)
 
----
-
-## The thread running through these
-
-Every one was found by reading what the system actually produced. Raw payloads, request
-logs, type definitions. Not by reading documentation and assuming it matched reality, and
-not by guessing from the symptom.
-
-Several were found because a first explanation turned out to be wrong and got checked
-anyway.
+Scripted and boundary cases for the broker sync, run against a real connection on staging: the 24-hour window at its edges, a second sync in the same period, and several accounts under one broker login. Three of the five failed and are tracked in Jira.
 
 ---
 
 **Trent Dozier** · [linkedin.com/in/trent-dozier](https://linkedin.com/in/trent-dozier) · trentmdozier@gmail.com
-
-*Account identifiers removed from all logs and API responses.*
