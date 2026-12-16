@@ -44,4 +44,4 @@ A 12-agent design that mixes Claude, GPT and Grok, with fact checking, a red tea
 
 ---
 
-**Trent Dozier** · [linkedin.com/in/trent-dozier](https://linkedin.com/in/trent-dozier) · trentmdozier@gmail.com
+**Trent Dozier** · [linkedin.com/in/doziertrent](https://linkedin.com/in/doziertrent) · trentmdozier@gmail.com
