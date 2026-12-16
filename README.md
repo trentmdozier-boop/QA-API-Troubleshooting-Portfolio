@@ -4,6 +4,8 @@ Write-ups from real support and QA work at StrategyForge, a trading journal that
 
 Each write-up is one case: what was reported, how I reproduced it, what the logs and API responses proved, what went to development, and what I told the customer. Every log line, API response and code snippet is real; account identifiers are removed.
 
+Also here: **[Designing an Agentic Hedge Fund](#ai-system-design)**, an AI system design with a working paper-trading bot behind it.
+
 ---
 
 ### [The Account Balance Was Wrong on Every Trade](Debugging%20an%20API%20Integration%20at%20StrategyForge.pdf)
@@ -29,6 +31,16 @@ A log line that should have been there was not, and the first conclusion was wro
 ### [Test Cases: Broker Import and Sync](qa-test-cases-broker-import.pdf)
 
 Scripted and boundary cases for the broker sync, run against a real connection on staging: the 24-hour window at its edges, a second sync in the same period, and several accounts under one broker login. Three of the five failed and are tracked in Jira.
+
+---
+
+## AI System Design
+
+<a href="agentic-hedge-fund/README.md"><img src="agentic-hedge-fund/images/banner.svg" alt="Designing an agentic hedge fund" width="100%"></a>
+
+### [Designing an Agentic Hedge Fund](agentic-hedge-fund/README.md)
+
+A 12-agent design that mixes Claude, GPT and Grok, with fact checking, a red team and hard risk limits in plain code. Six agents are already placing paper trades on fixed rules, and the first AI model is connected to score their ideas without being able to touch a trade. The page says what is running and what is still design.
 
 ---
 
